@@ -43,7 +43,7 @@ A Streamlit app that generates personalized workout plans using the Groq LLM API
 ### Running the App
 
 ```bash
-streamlit run app.py
+streamlit run src/app.py
 ```
 
 The app will open in your browser at `http://localhost:8501`.
@@ -69,10 +69,10 @@ The app builds a structured prompt that enforces:
 ## Architecture
 
 ```
-app.py                  # Streamlit UI: inputs, buttons, display, download
-workout_generator.py    # Core logic: validation, prompt building, Groq API call, logging
-logs/                   # Error logs (created automatically, one per day)
-.env                    # API key (not committed to git)
+src/app.py                  # Streamlit UI: inputs, buttons, display, download
+src/workout_generator.py    # Core logic: validation, prompt building, Groq API call, logging
+logs/                        # Error logs (created automatically, one per day)
+.env                         # API key (not committed to git)
 ```
 
 ### Key Functions
@@ -140,7 +140,7 @@ Example log entry:
 
 ## Notes
 
-- The app uses `mixtral-8x7b-32768` model from Groq (fast, low cost)
+- The app uses the `openai/gpt-oss-20b` model from Groq (fast, low cost)
 - Session state resets when you close the browser tab (Streamlit behavior)
 - Logs accumulate—clean up old logs manually if needed
 - Plans are not saved to database; regenerating loses the previous plan (unless you download it)
