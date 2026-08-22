@@ -115,7 +115,7 @@ def generate_workout_plan(
 
         message = groq_client.chat.completions.create(
             model=GROQ_MODEL,
-            max_tokens=1024,
+            max_tokens=2048,
             temperature=0.3,
             messages=[
                 {"role": "system", "content": SYSTEM_PROMPT},
